@@ -1,0 +1,61 @@
+# Tablero de gestión con trazabilidad
+
+Prototipo de un tablero de gestión para una banca corporativa y empresarial. Lo desarrolló Rodolfo Peña para un caso de estudio. **Todos los datos son ficticios.**
+
+Tiene cuatro vistas:
+
+| Vista | Qué muestra |
+|---|---|
+| Operativo por gerencia | Cartera, ingresos, gastos, cost-to-income y costo de riesgo contra presupuesto, con hallazgos y el camino a la meta de 5 puntos |
+| Detalle por cliente | Portada con semáforos, resumen ejecutivo con hallazgos y prioridades con su monto, rentabilidad y plan de ataque |
+| Plan de ataque 360 | Cada cliente no rentable con su tipo, su ruta de estrategias y la efectividad de cada combinación |
+| Trazabilidad de KPIs | Diccionario de indicadores, linaje de la fuente al reporte, cuadres y versiones del corte |
+
+## Cómo abrirlo
+
+Doble clic en `index.html`. No necesita instalación ni servidor: es una aplicación web estática (HTML, CSS y JavaScript). Solo usa internet para cargar las tipografías.
+
+## Cómo publicarlo gratis
+
+Sirve cualquier hosting de sitios estáticos: basta subir la carpeta tal cual. Con GitHub Pages:
+
+1. Crea un repositorio **público** en GitHub, por ejemplo `tablero-gestion-GIN`.
+2. Sube todo el contenido de esta carpeta a la rama `main`, con `index.html` en la raíz.
+3. En el repositorio entra a **Settings > Pages**. En *Build and deployment*, elige *Deploy from a branch*, selecciona `main` y la carpeta `/ (root)`, y guarda.
+4. En unos minutos queda en `https://<usuario-en-minúsculas>.github.io/tablero-gestion-GIN/`.
+
+El archivo `.nojekyll` hace que GitHub publique los archivos sin procesarlos.
+
+## Estructura
+
+```
+index.html              página única con las cuatro vistas
+css/estilos.css         colores, tipografía y componentes, con modo claro y oscuro
+js/utilidades.js        formato de números y generador con semilla fija
+js/datos.js             datos ficticios de la banca, las gerencias y los clientes
+js/plan-ataque.js       tipos, estrategias, rutas y seguimiento de los clientes no rentables
+js/indicadores.js       diccionario de KPIs con su definición, fuentes y cuadre
+js/estado.js            estado de la aplicación y navegación
+js/componentes.js       gráfico de líneas, cascada, barras y semáforos
+js/vistas/              una vista por archivo
+js/app.js               arranque y eventos
+pruebas/verificar.js    comprueba que los datos reproducen el caso y que las cifras cuadran
+```
+
+## De dónde salen los datos
+
+No hay base de datos: los datos se generan en el navegador con una semilla fija, así que son los mismos en cada visita. Están calibrados con los hechos del caso:
+
+- En 24 meses la cartera crece 18 % anual (×1.39), los ingresos 9 % y los gastos operativos 22 %.
+- El cost-to-income pasa de 53.5 % a 59.9 %.
+- El costo de riesgo empieza a subir en los últimos 9 meses.
+
+Las gerencias suman exactamente la banca en cada mes, y los clientes suman exactamente su gerencia. El seguimiento de los planes de ataque es una simulación. Las referencias regulatorias del diccionario son ilustrativas.
+
+## Pruebas
+
+```
+node pruebas/verificar.js
+```
+
+Comprueba los hechos del caso, que gerencias y clientes suman la banca, que los indicadores cuadran y que los escenarios de la recta del mandato dan +9.11 %, −8.35 % y +4.56 % con −4.17 %.
