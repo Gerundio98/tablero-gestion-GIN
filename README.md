@@ -10,7 +10,7 @@ Tiene cinco vistas:
 | Detalle por cliente | Portada con semáforos, resumen ejecutivo con hallazgos y prioridades con su monto, rentabilidad y plan de acción |
 | Plan de acción 360 | Los cuatro clústeres, cada cliente no rentable con su ruta de estrategias y la efectividad de cada combinación |
 | Trazabilidad de KPIs | Diccionario de indicadores, linaje de la fuente al reporte, cuadres y versiones del corte |
-| Puesta en marcha | Con qué tecnología se llevaría a producción, en cuánto tiempo y qué viene después de la plantilla de reporte |
+| Puesta en marcha | Con qué tecnología se llevaría a producción, en cuánto tiempo y qué vendría después de la plantilla de reporte |
 
 ## Cómo abrirlo
 
