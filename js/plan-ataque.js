@@ -41,4 +41,4 @@ NR.forEach(c => {
   c.falta = Math.max(0, falta); c.esperado = suma(c.ruta.map(p => p.esperado)); c.logrado = suma(c.ruta.map(p => p.logro[2]));
   c.efect = c.esperado ? c.logrado / c.esperado : 0; c.combo = c.ruta.map(p => PALANCAS[p.id].corto).join(' + ') || 'Sin estrategia disponible';
 });
-const estadoPlan = e => e >= .7 ? pill('bien', 'En ruta') : e >= .4 ? pill('aten', 'Rezagado') : pill('ries', 'Sin avance');
+const estadoPlan = e => e >= .7 ? semaforo('bien', 'En ruta') : e >= .4 ? semaforo('aten', 'Rezagado') : semaforo('ries', 'Sin avance');

@@ -6,25 +6,35 @@
 <title>Tablero de gestión con trazabilidad</title>
 <meta name="description" content="Prototipo de tablero de gestión para una banca corporativa y empresarial, con datos ficticios: operativo por gerencia, detalle por cliente, plan de ataque 360 y trazabilidad de KPIs.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300693e'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#004f38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23004f38'/%3E%3Cpath d='M9.5 16h3M19.5 16h3' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='16' r='2.6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='25.5' cy='16' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
+<!-- Íconos: el rastro (de la fuente al reporte) y los tres estados del semáforo, cada uno con su forma -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rastro" viewBox="0 0 24 12"><path d="M5.7 6h3.6M14.7 6h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="3" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="6" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-bien" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.4 8.3l2.4 2.4 4.8-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-aten" viewBox="0 0 16 16"><path d="M8 .8a1.2 1.2 0 0 1 1.05.61l6.3 11.2a1.2 1.2 0 0 1-1.05 1.79H1.7a1.2 1.2 0 0 1-1.05-1.79l6.3-11.2A1.2 1.2 0 0 1 8 .8z" fill="currentColor"/><path d="M8 5.3v4" stroke="#10261b" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="11.8" r="1.05" fill="#10261b"/></symbol>
+  <symbol id="i-ries" viewBox="0 0 16 16"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="currentColor"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
 <header class="top">
+  <div class="aviso"><div class="wrap">Prototipo para un caso de estudio. Todos los datos son ficticios.</div></div>
   <div class="wrap">
-    <div>
-      <h1>Banca Corporativa y Empresarial</h1>
-      <p>Tablero de gestión con trazabilidad · corte de noviembre 2026, versión 3</p>
+    <div class="cab">
+      <div>
+        <h1>Banca Corporativa y Empresarial</h1>
+        <p class="bajada">Tablero de gestión con trazabilidad</p>
+      </div>
+      <button class="sello" id="sello" data-tab="rastro" aria-label="Ver la trazabilidad del corte"></button>
     </div>
-    <span class="aviso">Prototipo para caso de estudio · datos ficticios</span>
     <nav class="tabs" role="tablist" aria-label="Vistas">
-      <button role="tab" data-tab="operativo" aria-selected="true">Operativo por gerencia</button>
-      <button role="tab" data-tab="cliente" aria-selected="false">Detalle por cliente</button>
-      <button role="tab" data-tab="ataque" aria-selected="false">Plan de ataque 360</button>
-      <button role="tab" data-tab="rastro" aria-selected="false">Trazabilidad de KPIs</button>
+      <button role="tab" data-tab="operativo" aria-selected="true" aria-label="Operativo por gerencia"><span class="largo">Operativo por gerencia</span><span class="corto">Operativo</span></button>
+      <button role="tab" data-tab="cliente" aria-selected="false" aria-label="Detalle por cliente"><span class="largo">Detalle por cliente</span><span class="corto">Cliente</span></button>
+      <button role="tab" data-tab="ataque" aria-selected="false" aria-label="Plan de ataque 360"><span class="largo">Plan de ataque 360</span><span class="corto">Ataque 360</span></button>
+      <button role="tab" data-tab="rastro" aria-selected="false" aria-label="Trazabilidad de KPIs"><span class="largo">Trazabilidad de KPIs</span><span class="corto">Trazabilidad</span></button>
     </nav>
   </div>
 </header>
@@ -32,79 +42,90 @@
 <main class="wrap">
 
 <section class="vista on" id="v-operativo" role="tabpanel">
-  <p class="lema">Adaptación del reporte operativo por gerencias: una sola base alimenta el resumen de la banca y la hoja de cada gerencia, con las mismas cifras y reglas.</p>
-  <div class="fila">
-    <label for="sel-ger">Gerencia</label>
-    <select id="sel-ger"></select>
+  <div class="intro">
+    <p class="lema">Adaptación del reporte operativo por gerencias: una sola base alimenta el resumen de la banca y la hoja de cada gerencia, con las mismas cifras y reglas.</p>
+    <div class="fila">
+      <label for="sel-ger">Gerencia</label>
+      <select id="sel-ger"></select>
+    </div>
   </div>
-  <div class="tiles" id="op-tiles"></div>
+  <div class="tira" id="op-tiles"></div>
+  <div class="bloque"><h2>Hallazgos</h2><p class="sub">Salen solo si los datos los sostienen</p><ul class="hall cols" id="op-hall"></ul></div>
   <div class="dos">
-    <div class="card"><h2>Cartera, gastos e ingresos</h2><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-base"></div></div>
-    <div class="card"><h2>Cost-to-income: real, inercia y meta</h2><p class="sub">Gastos operativos ÷ ingresos, con los 6 meses del mandato</p><div class="chart" id="ch-cti"></div></div>
+    <div class="bloque"><h2>Cartera, gastos e ingresos</h2><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-base"></div></div>
+    <div class="bloque"><h2>Cost-to-income: real, inercia y meta</h2><p class="sub">Gastos operativos ÷ ingresos, con los 6 meses del mandato</p><div class="chart" id="ch-cti"></div></div>
   </div>
-  <div class="card"><h2>Cumplimiento por gerencia, enero a noviembre 2026</h2><p class="sub">Cada resultado se atribuye a la gerencia que tenía el cliente en cada mes. Toque una fila para abrir su hoja.</p><div class="scroll"><table id="op-tabla"></table></div></div>
+  <div class="bloque"><h2>Cumplimiento por gerencia, enero a noviembre 2026</h2><p class="sub">Cada resultado se atribuye a la gerencia que tenía el cliente en cada mes. La marca vertical es el 100 % del presupuesto. Toque una fila para abrir su hoja.</p><div class="scroll"><table id="op-tabla"></table></div></div>
   <div class="dos">
-    <div class="card"><h2>Cumplimiento mes a mes, 2026</h2><p class="sub">Ingresos reales contra presupuesto, RD$ millones</p><div class="scroll"><table id="op-mes"></table></div></div>
-    <div class="card"><h2>Su cartera de clientes</h2><p class="sub">Concentración, rentabilidad y planes de ataque en curso</p><div class="cifras" id="op-cartera"></div><button class="rastro" data-tab="ataque">Ver los planes de ataque</button></div>
-  </div>
-  <div class="dos">
-    <div class="card"><h2>Hallazgos</h2><p class="sub">Salen solo si los datos los sostienen</p><ul class="hall" id="op-hall"></ul></div>
-    <div class="card"><h2>Camino a la meta de 5 puntos</h2><p class="sub">Cambio requerido en el nivel de ingresos y gastos en 6 meses</p><div class="scroll"><table id="op-meta"></table></div></div>
+    <div class="bloque"><h2>Cumplimiento mes a mes, 2026</h2><p class="sub">Ingresos reales contra presupuesto, RD$ millones</p><div class="scroll"><table id="op-mes" class="cortas"></table></div></div>
+    <div class="pila">
+      <div class="bloque"><h2>Su cartera de clientes</h2><p class="sub">Concentración, rentabilidad y planes de ataque en curso</p><div class="cifras" id="op-cartera"></div><p style="margin-top:10px"><button class="enlace" data-tab="ataque">Ver los planes de ataque</button></p></div>
+      <div class="bloque"><h2>Camino a la meta de 5 puntos</h2><p class="sub">Cambio requerido en el nivel de ingresos y gastos en 6 meses</p><div class="scroll"><table id="op-meta" class="cortas"></table></div></div>
+    </div>
   </div>
 </section>
 
 <section class="vista" id="v-cliente" role="tabpanel">
-  <p class="lema">Adaptación del detalle por intermediario: todo lo que la banca sabe de un cliente en una sola hoja, con semáforos, hallazgos, prioridades con su monto y, si no es rentable, su plan de ataque.</p>
-  <div class="fila">
-    <label for="sel-cli">Cliente</label>
-    <select id="sel-cli"></select>
-    <nav class="secnav" aria-label="Secciones del detalle"><button data-sec="cl-s1">1 Portada</button><button data-sec="cl-s2">2 Resumen ejecutivo</button><button data-sec="cl-s3">3 Rentabilidad</button><button data-sec="cl-s4">4 Plan de ataque 360</button></nav>
-  </div>
-  <div class="card" id="cl-s1"><p class="eti">1 · Portada</p><div class="ficha" id="cl-ficha"></div><div class="semcards" id="cl-sem"></div></div>
-  <div class="card" id="cl-s2"><p class="eti">2 · Resumen ejecutivo</p>
-    <div class="dos">
-      <div><h2>Hallazgos</h2><p class="sub">Lo que más pesa primero</p><ul class="hall" id="cl-hall"></ul></div>
-      <div><h2>Prioridades sugeridas</h2><p class="sub">Cada una con su monto al año</p><ol class="hall" id="cl-prio"></ol></div>
-    </div>
-    <h2 style="margin-top:14px">Cómo se compara</h2><p class="sub">Frente a su gerencia y a la banca</p><div class="scroll"><table id="cl-comp"></table></div>
-  </div>
-  <div class="card" id="cl-s3"><p class="eti">3 · Rentabilidad</p>
-    <div class="dos">
-      <div><h2>De los intereses a la rentabilidad neta</h2><p class="sub">RD$ millones, últimos 12 meses</p><div class="wf" id="cl-wf"></div><button class="rastro" data-kpi="rent">Ver rastro de la rentabilidad</button></div>
-      <div><h2>Cartera e ingreso del cliente</h2><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-cli"></div></div>
+  <div class="intro">
+    <p class="lema">Adaptación del detalle por intermediario: todo lo que la banca sabe de un cliente en una sola hoja, con semáforos, hallazgos, prioridades con su monto y, si no es rentable, su plan de ataque.</p>
+    <div class="fila">
+      <label for="sel-cli">Cliente</label>
+      <select id="sel-cli"></select>
     </div>
   </div>
-  <div class="card" id="cl-s4"><p class="eti">4 · Plan de ataque 360</p><div id="cl-plan"></div></div>
+  <nav class="secnav" aria-label="Secciones del detalle"><button data-sec="cl-s1">1 Portada</button><button data-sec="cl-s2">2 Resumen ejecutivo</button><button data-sec="cl-s3">3 Rentabilidad</button><button data-sec="cl-s4">4 Plan de ataque 360</button></nav>
+  <section class="seccion" id="cl-s1"><h2 class="sect"><span>1</span>Portada</h2>
+    <div class="portada"><div class="cli-id" id="cl-id"></div><div class="ficha" id="cl-ficha"></div></div>
+    <div class="sem" id="cl-sem"></div>
+  </section>
+  <section class="seccion" id="cl-s2"><h2 class="sect"><span>2</span>Resumen ejecutivo</h2>
+    <div class="dos">
+      <div><h3>Hallazgos</h3><p class="sub">Lo que más pesa primero</p><ul class="hall" id="cl-hall"></ul></div>
+      <div><h3>Prioridades sugeridas</h3><p class="sub">Cada una con su monto al año</p><ol class="hall" id="cl-prio"></ol></div>
+    </div>
+    <div><h3>Cómo se compara</h3><p class="sub">Frente a su gerencia y a la banca</p><div class="scroll"><table id="cl-comp"></table></div></div>
+  </section>
+  <section class="seccion" id="cl-s3"><h2 class="sect"><span>3</span>Rentabilidad</h2>
+    <div class="dos">
+      <div><h3>De los intereses a la rentabilidad neta</h3><p class="sub">RD$ millones, últimos 12 meses</p><div class="wf" id="cl-wf"></div><p style="margin-top:12px"><button class="rastro" data-kpi="rent"><svg class="i" aria-hidden="true"><use href="#i-rastro"/></svg>Ver rastro de la rentabilidad</button></p></div>
+      <div><h3>Cartera e ingreso del cliente</h3><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-cli"></div></div>
+    </div>
+  </section>
+  <section class="seccion" id="cl-s4"><h2 class="sect"><span>4</span>Plan de ataque 360</h2><div id="cl-plan" class="pila" style="gap:22px"></div></section>
 </section>
 
 <section class="vista" id="v-ataque" role="tabpanel">
-  <p class="lema">Adaptación del plan de ataque 360: cada cliente no rentable entra en un tipo según su causa, recibe una ruta de estrategias con su monto, y en cada corte se mide cuánto de lo esperado se logró. El seguimiento que se muestra es una simulación.</p>
-  <div class="tiles" id="at-tiles"></div>
-  <div class="card"><h2>Qué combinación de estrategias funciona en cada tipo de cliente</h2><p class="sub">Efectividad = aporte logrado al corte ÷ aporte esperado. Seguimiento simulado de los tres primeros cortes del mandato.</p><div class="scroll"><table id="at-matriz"></table></div></div>
-  <div class="dos">
-    <div class="card"><h2>Efectividad por estrategia</h2><p class="sub">Aporte logrado sobre el esperado, corte a corte</p><div class="scroll"><table id="at-palancas"></table></div></div>
-    <div class="card"><h2>Aporte al mandato de 5 puntos</h2><p class="sub">Lo que los planes mueven el cost-to-income de la banca</p><div class="cifras" id="at-mandato"></div><p class="sub" id="at-nota"></p></div>
+  <div class="intro">
+    <p class="lema">Adaptación del plan de ataque 360: cada cliente no rentable entra en un tipo según su causa, recibe una ruta de estrategias con su monto, y en cada corte se mide cuánto de lo esperado se logró. El seguimiento que se muestra es una simulación.</p>
   </div>
-  <div class="card"><h2>Planes por cliente</h2><p class="sub">Toque una fila para abrir el detalle del cliente con su ruta y su protocolo</p><div class="scroll"><table id="at-clientes"></table></div></div>
+  <div class="tira" id="at-tiles"></div>
+  <div class="bloque"><h2>Qué combinación de estrategias funciona en cada tipo de cliente</h2><p class="sub">Efectividad = aporte logrado al corte ÷ aporte esperado. Seguimiento simulado de los tres primeros cortes del mandato.</p><div class="scroll"><table id="at-matriz" class="grupos"></table></div></div>
+  <div class="dos">
+    <div class="bloque"><h2>Efectividad por estrategia</h2><p class="sub">Aporte logrado sobre el esperado, corte a corte</p><div class="scroll"><table id="at-palancas"></table></div></div>
+    <div class="bloque"><h2>Aporte al mandato de 5 puntos</h2><p class="sub">Lo que los planes mueven el cost-to-income de la banca</p><div id="at-mandato"></div><p class="sub" id="at-nota" style="margin-top:12px"></p></div>
+  </div>
+  <div class="bloque"><h2>Planes por cliente</h2><p class="sub">Toque una fila para abrir el detalle del cliente con su ruta y su protocolo</p><div class="scroll"><table id="at-clientes"></table></div></div>
 </section>
 
 <section class="vista" id="v-rastro" role="tabpanel">
-  <p class="lema">Adaptación de la base única con cuadres y cortes versionados: cada cifra tiene una definición, un dueño y un camino verificable desde la fuente hasta el reporte.</p>
-  <div class="card"><h2 id="ra-titulo">De la fuente al reporte</h2><p class="sub">Resaltado: el camino del indicador elegido</p><div class="scroll"><div class="linaje" id="ra-linaje"></div></div></div>
+  <div class="intro">
+    <p class="lema">Adaptación de la base única con cuadres y cortes versionados: cada cifra tiene una definición, un dueño y un camino verificable desde la fuente hasta el reporte.</p>
+  </div>
+  <div class="bloque"><h2 id="ra-titulo">De la fuente al reporte</h2><p class="sub">Resaltado: el camino del indicador elegido</p><div class="scroll"><div class="linaje" id="ra-linaje"></div></div></div>
   <div class="dos">
-    <div class="card"><h2>Diccionario de indicadores</h2><p class="sub">Toque un indicador para ver su ficha</p><div class="scroll"><table id="ra-tabla"></table></div></div>
-    <div class="card" id="ra-ficha"></div>
+    <div class="bloque"><h2>Diccionario de indicadores</h2><p class="sub">Toque un indicador para ver su ficha</p><div class="scroll"><table id="ra-tabla"></table></div></div>
+    <div class="bloque" id="ra-ficha"></div>
   </div>
   <div class="dos">
-    <div class="card"><h2>Versiones del corte de noviembre 2026</h2><p class="sub">Si los datos de un corte cambian, se guarda una versión nueva con su huella y lo que cambió</p><ol class="cortes" id="ra-cortes"></ol></div>
-    <div class="card"><h2>Avisos de control</h2><p class="sub">Lo que no cuadra se muestra, no se esconde</p><ul class="hall" id="ra-avisos"></ul></div>
+    <div class="bloque"><h2>Versiones del corte de noviembre 2026</h2><p class="sub">Si los datos de un corte cambian, se guarda una versión nueva con su huella y lo que cambió</p><ol class="cortes" id="ra-cortes"></ol></div>
+    <div class="bloque"><h2>Avisos de control</h2><p class="sub">Lo que no cuadra se muestra, no se esconde</p><ul class="hall" id="ra-avisos"></ul></div>
   </div>
 </section>
 
 </main>
 <div id="tip" role="status"></div>
 
-<footer class="wrap pie">Prototipo desarrollado por Rodolfo Peña para un caso de estudio. Todos los datos son ficticios.</footer>
+<footer class="pie"><div class="wrap">Prototipo desarrollado por Rodolfo Peña para un caso de estudio. Todos los datos son ficticios.</div></footer>
 
 <script src="js/utilidades.js"></script>
 <script src="js/datos.js"></script>

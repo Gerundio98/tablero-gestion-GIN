@@ -10,7 +10,7 @@ function pintarOperativo() {
     ['Gastos operativos del mes', mm(un.gastos[T], 1), `${pct(cGas)} del presupuesto de 2026`, 'gastos'],
     ['Cost-to-income', pct(R), `Meta del Consejo: ${pct(R - .05)} en 6 meses`, 'cti'],
     ['Costo de riesgo', pct(cor12(un, T), 2), `Era ${pct(cor12(un, 15), 2)} hace 9 meses`, 'cor'],
-  ].map(([k, v, s, id]) => `<div class="card tile"><span class="k">${k}</span><span class="v num">${v}</span><span class="s">${s}</span><button class="rastro" data-kpi="${id}">Ver rastro</button></div>`).join('');
+  ].map(cifraGrande).join('');
   const base = a => a.map(v => v / a[0] * 100);
   lineas($('#ch-base'), {aria: 'Cartera, gastos e ingresos en índice', etiquetas: meses, f: v => fmt(v), series: [
     {nombre: 'Cartera', color: 'var(--s1)', valores: base(un.cartera)}, {nombre: 'Gastos', color: 'var(--s2)', valores: base(un.gastos)}, {nombre: 'Ingresos', color: 'var(--s3)', valores: base(un.ingresos)}]});
@@ -21,7 +21,7 @@ function pintarOperativo() {
     {nombre: 'Meta del Consejo', color: 'var(--s3)', guion: true, valores: [...vacio(T), ...Array.from({length: 7}, (_, j) => (R - .05 * j / 6) * 100)]}]});
   $('#op-tabla').innerHTML = '<thead><tr><th>Gerencia</th><th>Cartera</th><th>Ingresos vs. presupuesto</th><th>Gastos vs. presupuesto</th><th>Cost-to-income</th><th>Costo de riesgo</th><th>Estado</th></tr></thead><tbody>' +
     GER.map(g => { const a = anio(g.ingresos) / anio(g.pIng), b = anio(g.gastos) / anio(g.pGas), r = cti(g, T);
-      const est = (a < .95 || b > 1.05) ? pill('ries', 'Riesgo') : (a < .97 || b > 1.03) ? pill('aten', 'Atención') : pill('bien', 'Bien');
+      const est = (a < .95 || b > 1.05) ? semaforo('ries', 'Riesgo') : (a < .97 || b > 1.03) ? semaforo('aten', 'Atención') : semaforo('bien', 'Bien');
       return `<tr class="click ${g.id === estado.ger ? 'sel' : ''}" data-ger="${g.id}" tabindex="0"><td>${g.nombre}</td><td class="num">${fmt(g.cartera[T])}</td><td class="num">${barra(a)}${pct(a)}</td><td class="num">${barra(b)}${pct(b)}</td><td class="num">${pct(r)}</td><td class="num">${pct(cor12(g, T), 2)}</td><td>${est}</td></tr>`; }).join('') + '</tbody>';
   const ic = (un.ingresos[T] / un.cartera[T]) / (un.ingresos[0] / un.cartera[0]) - 1, gc = (un.gastos[T] / un.cartera[T]) / (un.gastos[0] / un.cartera[0]) - 1;
   const h = [`La cartera creció ${fmt((un.cartera[T] / un.cartera[0] - 1) * 100)} % en 24 meses y los ingresos, ${fmt((un.ingresos[T] / un.ingresos[0] - 1) * 100)} %: cada peso de cartera rinde ${fmt(-ic * 100)} % menos.`];
@@ -43,5 +43,5 @@ function pintarOperativo() {
   $('#op-meta').innerHTML = '<thead><tr><th>Escenario</th><th>Ingresos</th><th>Gastos</th></tr></thead><tbody>' +
     [['1. Solo ingresos', xi, 0], ['2. Solo gastos', 0, q - 1], ['3. Combinado', xi / 2, q * (1 + xi / 2) - 1]].map(([n, a, b]) =>
       `<tr><td>${n}</td><td class="num">${a ? '+' + fmt(a * 100, 1) + ' %' : 'sin cambio'}</td><td class="num">${b ? fmt(b * 100, 1) + ' %' : 'sin cambio'}</td></tr>`).join('') +
-    `</tbody><tfoot><tr><td colspan="3" style="text-align:left;color:var(--muted);white-space:normal">Recta del mandato: (1 + cambio en gastos) = (meta ÷ actual) × (1 + cambio en ingresos).</td></tr></tfoot>`;
+    `</tbody><tfoot><tr><td colspan="3" class="nota">Recta del mandato: (1 + cambio en gastos) = (meta ÷ actual) × (1 + cambio en ingresos).</td></tr></tfoot>`;
 }

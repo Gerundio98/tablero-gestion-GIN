@@ -1,9 +1,11 @@
 // Tablero de gestión con trazabilidad
-// Arranque: llena los selectores, conecta los eventos y pinta la primera vista.
+// Arranque: llena los selectores y el sello del corte, conecta los eventos y pinta la primera vista.
 
 // ---------- Eventos y arranque
 $('#sel-ger').innerHTML = '<option value="todas">Toda la banca</option>' + GER.map(g => `<option value="${g.id}">${g.nombre}</option>`).join('');
-$('#sel-cli').innerHTML = CLIENTES.map(c => `<option value="${c.cod}">${c.cod} · ${c.sector} · ${c.ger.nombre}</option>`).join('');
+$('#sel-cli').innerHTML = CLIENTES.map(c => `<option value="${c.cod}">${c.cod} ${c.sector} (${c.ger.nombre})</option>`).join('');
+// El sello dice de qué corte salen todas las cifras de la pantalla y cuántos indicadores cuadran; lleva a la trazabilidad
+$('#sello').innerHTML = `${icono('rastro')}<span><b>Corte de noviembre 2026, versión 3</b><small>${KPIS.filter(k => k.cuadra).length} de ${KPIS.length} indicadores cuadran</small></span>`;
 $('#sel-ger').addEventListener('change', e => { estado.ger = e.target.value; pintar(); });
 $('#sel-cli').addEventListener('change', e => { estado.cli = e.target.value; pintar(); });
 document.addEventListener('click', e => {
@@ -16,6 +18,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr.click')) e.target.click(); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VISTAS.includes(h) && h !== estado.tab) { estado.tab = h; pintar(); } });
+// Los gráficos y los hilos del linaje se dibujan al ancho real: se rehacen si cambia el ancho o cuando termina de cargar la tipografía
+let anchoPrevio = innerWidth, espera;
+addEventListener('resize', () => { if (innerWidth === anchoPrevio) return; anchoPrevio = innerWidth; clearTimeout(espera); espera = setTimeout(() => { quieto = true; pintar(); quieto = false; }, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => trazarHilos());
 function arrancar() {
   const h = location.hash.slice(1); if (VISTAS.includes(h)) estado.tab = h;
   $('#sel-ger').value = estado.ger; $('#sel-cli').value = estado.cli; pintar();

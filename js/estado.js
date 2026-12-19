@@ -4,6 +4,7 @@
 // ---------- Estado y navegación
 const VISTAS = ['operativo', 'cliente', 'ataque', 'rastro'];
 const estado = {tab: 'operativo', ger: 'todas', cli: (CLIENTES.find(c => c.rent < 0) || CLIENTES[0]).cod, kpi: 'cti'};
+let quieto = false; // true mientras se redibuja por un cambio de ancho: sin animaciones
 const unidad = () => estado.ger === 'todas' ? banca : GER.find(g => g.id === estado.ger);
 function ir(tab) { estado.tab = tab; if (location.hash.slice(1) !== tab) location.hash = tab; pintar(); }
 function pintar() {

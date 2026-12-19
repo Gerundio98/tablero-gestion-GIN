@@ -13,7 +13,7 @@ Tiene cuatro vistas:
 
 ## Cómo abrirlo
 
-Doble clic en `index.html`. No necesita instalación ni servidor: es una aplicación web estática (HTML, CSS y JavaScript). Solo usa internet para cargar las tipografías.
+Doble clic en `index.html`. No necesita instalación, servidor ni internet: es una aplicación web estática (HTML, CSS y JavaScript) y la tipografía viaja con el proyecto.
 
 ## Cómo publicarlo gratis
 
@@ -31,16 +31,25 @@ El archivo `.nojekyll` hace que GitHub publique los archivos sin procesarlos.
 ```
 index.html              página única con las cuatro vistas
 css/estilos.css         colores, tipografía y componentes, con modo claro y oscuro
+fuentes/                tipografía Archivo (licencia SIL Open Font 1.1, incluida)
 js/utilidades.js        formato de números y generador con semilla fija
 js/datos.js             datos ficticios de la banca, las gerencias y los clientes
 js/plan-ataque.js       tipos, estrategias, rutas y seguimiento de los clientes no rentables
 js/indicadores.js       diccionario de KPIs con su definición, fuentes y cuadre
 js/estado.js            estado de la aplicación y navegación
-js/componentes.js       gráfico de líneas, cascada, barras y semáforos
+js/componentes.js       íconos, gráfico de líneas, cascada, barras y semáforos
 js/vistas/              una vista por archivo
 js/app.js               arranque y eventos
 pruebas/verificar.js    comprueba que los datos reproducen el caso y que las cifras cuadran
 ```
+
+## Diseño
+
+- La referencia es el informe en papel de barras verdes: tablas con bandas, bloques separados por una regla y ninguna tarjeta. En la matriz del plan de ataque, cada banda agrupa las combinaciones de un mismo tipo de cliente.
+- Una sola familia tipográfica, Archivo, y su eje de ancho como jerarquía: ancha en el título, normal en el texto y estrecha en cifras y tablas.
+- Cada cifra enseña su rastro: el sello de la cabecera dice de qué corte salen los datos y cuántos indicadores cuadran, y el mismo símbolo de tres nodos marca cada enlace «Ver rastro» y el linaje de la fuente al reporte.
+- Los semáforos llevan forma, color y texto, para que no dependan solo del color.
+- Se adapta al teléfono: los gráficos se dibujan al ancho real y las tablas anchas se deslizan con la primera columna fija.
 
 ## De dónde salen los datos
 
