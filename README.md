@@ -30,7 +30,7 @@ El archivo `.nojekyll` hace que GitHub publique los archivos sin procesarlos.
 
 ```
 index.html              página única con las cuatro vistas
-css/estilos.css         colores, tipografía y componentes, con modo claro y oscuro
+css/estilos.css         colores, tipografía y componentes
 fuentes/                tipografía Archivo (licencia SIL Open Font 1.1, incluida)
 js/utilidades.js        formato de números y generador con semilla fija
 js/datos.js             datos ficticios de la banca, las gerencias y los clientes
@@ -50,6 +50,7 @@ pruebas/verificar.js    comprueba que los datos reproducen el caso y que las cif
 - Cada cifra enseña su rastro: el sello de la cabecera dice de qué corte salen los datos y cuántos indicadores cuadran, y el mismo símbolo de tres nodos marca cada enlace «Ver rastro» y el linaje de la fuente al reporte.
 - Los semáforos llevan forma, color y texto, para que no dependan solo del color.
 - Se adapta al teléfono: los gráficos se dibujan al ancho real y las tablas anchas se deslizan con la primera columna fija.
+- Tiene un solo tema, claro, para que se vea igual en cualquier equipo.
 
 ## De dónde salen los datos
 

@@ -18,11 +18,7 @@
   --s1:#257de0; --s2:#f47230; --s3:#00b894; --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
   --fuente:"Archivo",system-ui,"Segoe UI",Arial,sans-serif; --mono:ui-monospace,"SF Mono",Consolas,monospace;
   color-scheme:light}
-@media (prefers-color-scheme:dark){:root{
-  --papel:#0d1511; --tinta:#e7efe9; --tinta-2:#9fb0a6; --regla:#2c3b33; --barra:#15231c; --barra-2:#1f372b;
-  --verde:#5ecb97; --marca:#5ecb97; --sobre-marca:#0d1511; --cabecera:#0b3a2a;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; color-scheme:dark}
-  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235ecb97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}}
+/* Un solo tema, claro: el tablero se ve igual para todos, sea cual sea el tema del equipo, y coincide con las capturas de la presentación. */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 1rem/1.5 var(--fuente);font-variant-numeric:tabular-nums}
