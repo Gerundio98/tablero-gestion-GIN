@@ -1,5 +1,5 @@
 // Tablero de gestión con trazabilidad
-// Piezas de interfaz: íconos, gráfico de líneas, estado de suma y resta, barras, semáforos y cifras.
+// Piezas de interfaz: íconos, gráfico de líneas, cascada de suma y resta, barras, semáforos y cifras.
 
 // ---------- Íconos, semáforos, barras y cifras
 const icono = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -51,19 +51,33 @@ function lineas(el, cfg) {
   hit.addEventListener('pointerleave', () => { cruz.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
 }
 
-// ---------- Estado de suma y resta: se lee de arriba abajo, como un estado de resultados
-// Cada renglón dice qué hace (+ suma, − resta, = resultado hasta ahí) y cuánto; la barra enseña el tamaño del monto.
+// ---------- Cascada de suma y resta: se lee de arriba abajo, como un estado de resultados
+// Cada renglón parte de lo que venía. Lo que se resta se le quita al final de la barra (naranja) y lo que queda sigue en claro;
+// lo que suma se le agrega al final (verde). Los renglones con «=» son el resultado hasta ahí. Una línea fina marca el cero
+// y un hilo punteado lleva lo que queda de un renglón al siguiente.
 // pasos: [nombre, monto] o [nombre, monto, 'res'] si el renglón de arranque ya es un resultado; monto null = resultado acumulado.
-// Colores con el mismo significado que en los gráficos: s3 = lo que suma, s2 = lo que resta; los resultados van en verde oscuro, o en rojo si son negativos.
 function cascada(el, pasos) {
   let ac = 0;
   const filas = pasos.map(([n, val, tipo], i) => {
-    if (val == null) return {n, op: '=', v: ac, res: true};
-    ac += val; return {n, op: i === 0 ? '' : val < 0 ? '−' : '+', v: val, res: tipo === 'res'};
+    if (val == null) return {n, op: '=', v: ac, res: true, a: Math.min(0, ac), b: Math.max(0, ac), saldo: ac};
+    const antes = ac; ac += val;
+    // lo que sigue en pie del saldo anterior después de este renglón: del cero al extremo más cercano
+    const queda = antes > 0 && ac > 0 ? [0, Math.min(antes, ac)] : antes < 0 && ac < 0 ? [Math.max(antes, ac), 0] : null;
+    return {n, op: i === 0 ? '' : val < 0 ? '−' : '+', v: val, res: tipo === 'res', a: Math.min(antes, ac), b: Math.max(antes, ac), queda, saldo: ac, antes};
   });
-  const tope = Math.max(...filas.map(f => Math.abs(f.v))) || 1, signo = x => fmt(x, 1).replace('-', '−');
-  el.innerHTML = '<p class="guia">Se lee de arriba abajo: <b>+</b> suma, <b>−</b> resta, <b>=</b> resultado.</p>' + filas.map(f => {
+  const lo = Math.min(0, ...filas.map(f => f.a)), hi = Math.max(0, ...filas.map(f => f.b)), px = x => (x - lo) / ((hi - lo) || 1) * 100, signo = x => fmt(x, 1).replace('-', '−');
+  // La leyenda solo nombra lo que aparece en esta cascada
+  const mov = filas.filter((f, i) => !f.res && i > 0), hay = (cond, clase, texto) => cond ? `<span><i class="clave ${clase}"></i>${texto}</span>` : '';
+  const guia = '<p class="guia"><span class="frase">Se lee de arriba abajo: cada renglón le quita o le agrega a lo que venía.</span>' +
+    hay(mov.some(f => f.v < 0), 'resta', 'Se resta') + hay(filas.some(f => f.queda && f.queda[1] > 0), 'queda', 'Queda de lo anterior') + hay(filas.some(f => !f.res && f.v > 0), 'suma', 'Se suma') +
+    hay(filas.some(f => f.queda && f.queda[0] < 0), 'queda neg', 'Pérdida que sigue') + hay(filas.some(f => f.res && f.v >= 0), 'total', 'Resultado') + hay(filas.some(f => f.res && f.v < 0), 'perdida', 'Pérdida') + '</p>';
+  el.innerHTML = guia + filas.map((f, i) => {
     const color = f.res ? (f.v < 0 ? 'var(--crit)' : 'var(--marca)') : f.v < 0 ? 'var(--s2)' : 'var(--s3)', k = f.res ? (f.op ? ' res' : ' res ini') : '';
+    const radio = f.a < 0 && f.b > 0 ? '3px' : f.b > 0 ? '0 3px 3px 0' : '3px 0 0 3px'; // se redondea el extremo que se aleja del cero
+    const dice = f.res || i === 0 ? `${f.n}: ${signo(f.v)}` : f.v < 0 ? `Se resta ${fmt(-f.v, 1)}` : `Se suma ${fmt(f.v, 1)}`;
+    const queda = f.queda ? `<i class="queda${f.queda[0] < 0 ? ' neg' : ''}" style="left:${px(f.queda[0])}%;width:${px(f.queda[1]) - px(f.queda[0])}%" title="${f.queda[0] < 0 ? 'Pérdida que sigue: ' + signo(f.queda[0]) : 'Queda de lo anterior: ' + signo(f.queda[1])}"></i>` : '';
+    const hilo = i < filas.length - 1 ? `<i class="hilo" style="left:${px(f.saldo)}%"></i>` : '';
     return `<span class="op${k}" aria-hidden="true">${f.op}</span><span class="n${k}">${f.op === '−' ? '<span class="vh">menos </span>' : f.op === '+' ? '<span class="vh">más </span>' : f.op === '=' ? '<span class="vh">igual a </span>' : ''}${f.n}</span>` +
-           `<span class="trk${k}"><i style="width:${Math.abs(f.v) / tope * 100}%;background:${color}"></i></span><span class="val num${k}">${f.res ? signo(f.v) : fmt(Math.abs(f.v), 1)}</span>`; }).join('');
+           `<span class="trk${k}" style="--cero:${px(0)}%">${hilo}${queda}<i class="mov" style="left:${px(f.a)}%;width:${px(f.b) - px(f.a)}%;background:${color};border-radius:${radio}" title="${dice}"></i></span>` +
+           `<span class="val num${k}">${f.res ? signo(f.v) : fmt(Math.abs(f.v), 1)}</span>`; }).join('');
 }

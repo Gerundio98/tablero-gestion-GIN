@@ -160,14 +160,27 @@ details.datos summary::-webkit-details-marker{display:none}
 details.datos[open] summary{margin-bottom:8px}
 #tip{position:fixed;pointer-events:none;background:var(--tinta);color:var(--papel);padding:7px 11px;border-radius:4px;font-size:.8125rem;z-index:9;display:none;max-width:260px}
 #tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
-/* Estado de suma y resta: signo, concepto, barra con el tamaño del monto y monto. Una regla sobre cada resultado. */
+/* Cascada de suma y resta: signo, concepto, barra y monto. Cada barra parte de lo que venía: lo que se resta se le quita al final
+   y lo que queda sigue en claro. Una línea marca el cero, un hilo punteado lleva lo que queda al renglón siguiente
+   y una regla separa cada resultado. */
 .wf{display:grid;grid-template-columns:1.5em fit-content(13.5rem) minmax(2.5rem,1fr) max-content;align-items:center;font-size:.9375rem}
-.wf .guia{grid-column:1/-1;margin-bottom:6px;font-size:.875rem;color:var(--tinta-2)}
-.wf .guia b{color:var(--tinta);font-weight:750}
+.wf .guia{grid-column:1/-1;margin-bottom:8px;font-size:.875rem;display:flex;flex-wrap:wrap;gap:3px 16px}
+.wf .guia span{white-space:nowrap}
+.wf .guia .frase{flex-basis:100%;white-space:normal;color:var(--tinta-2)}
+.wf .guia .clave{border-radius:2px}
+.clave.resta{background:var(--s2)} .clave.suma{background:var(--s3)} .clave.total{background:var(--marca)} .clave.perdida{background:var(--crit)}
+.clave.queda,.wf .queda{background:color-mix(in srgb,var(--s3) 26%,var(--papel))}
+.clave.queda.neg{background:color-mix(in srgb,var(--crit) 22%,var(--papel))}
 .wf > span{padding-block:5px;align-self:stretch;display:flex;align-items:center}
 .wf .op{font-size:1.125rem;font-weight:750;line-height:1}
 .wf .n{padding-right:14px}
-.wf .trk i{display:block;height:14px;min-width:2px;border-radius:0 3px 3px 0}
+.wf .trk{position:relative;min-height:30px;padding:0}
+.wf .trk::before{content:"";position:absolute;left:var(--cero);top:0;bottom:0;width:1px;background:var(--tinta-2)}
+.wf .trk.res:not(.ini)::before{bottom:-8px}
+.wf .trk i{position:absolute;top:50%;height:14px;margin-top:-7px}
+.wf .queda.neg{background:color-mix(in srgb,var(--crit) 22%,var(--papel))}
+.wf .mov{min-width:3px;box-shadow:0 0 0 2px var(--papel)}
+.wf .trk i.hilo{height:100%;margin-top:0;width:0;border-left:1px dotted var(--tinta-2)}
 .wf .val{justify-content:flex-end;padding-left:12px;font-stretch:90%}
 .wf .res{border-top:1.5px solid var(--tinta);font-weight:700;margin-bottom:8px}
 .wf .ini{border-top:0;margin-bottom:0}

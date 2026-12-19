@@ -38,7 +38,7 @@ js/datos.js             datos ficticios de la banca, las gerencias y los cliente
 js/plan-accion.js       clústeres, estrategias, rutas y seguimiento de los clientes no rentables
 js/indicadores.js       diccionario de KPIs con su definición, fuentes y cuadre
 js/estado.js            estado de la aplicación y navegación
-js/componentes.js       íconos, gráfico de líneas, estado de suma y resta, barras y semáforos
+js/componentes.js       íconos, gráfico de líneas, cascada de suma y resta, barras y semáforos
 js/vistas/              una vista por archivo
 js/app.js               arranque y eventos
 pruebas/verificar.js    comprueba que los datos reproducen el caso y que las cifras cuadran
@@ -50,7 +50,7 @@ pruebas/verificar.js    comprueba que los datos reproducen el caso y que las cif
 - Una sola familia tipográfica, Archivo, y su eje de ancho como jerarquía: ancha en el título, normal en el texto y estrecha en cifras y tablas.
 - Cada cifra enseña su rastro: el sello de la cabecera dice de qué corte salen los datos y cuántos indicadores cuadran, y el mismo símbolo de tres nodos marca cada enlace «Ver rastro» y el linaje de la fuente al reporte.
 - Los semáforos llevan forma, color y texto, para que no dependan solo del color.
-- Cada columna de cifras dice su unidad debajo del nombre, y las sumas y restas se leen de arriba abajo con su signo (+, −, =), como un estado de resultados.
+- Cada columna de cifras dice su unidad debajo del nombre, y las sumas y restas se leen de arriba abajo con su signo (+, −, =): cada costo se le quita al final de la barra de lo que venía, y lo que queda pasa al renglón siguiente.
 - Se adapta al teléfono: los gráficos se dibujan al ancho real y las tablas anchas se deslizan con la primera columna fija.
 - Tiene un solo tema, claro, para que se vea igual en cualquier equipo.
 
