@@ -1,5 +1,5 @@
 // Tablero de gestión con trazabilidad
-// Piezas de interfaz: íconos, gráfico de líneas, cascada, barras, semáforos y cifras.
+// Piezas de interfaz: íconos, gráfico de líneas, estado de suma y resta, barras, semáforos y cifras.
 
 // ---------- Íconos, semáforos, barras y cifras
 const icono = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -51,13 +51,19 @@ function lineas(el, cfg) {
   hit.addEventListener('pointerleave', () => { cruz.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
 }
 
-// ---------- Cascada reutilizable: cada barra arranca donde terminó la anterior (valor null = subtotal)
-// Colores con el mismo significado que en los gráficos: s3 = ingresos o aportes, s2 = costos.
+// ---------- Estado de suma y resta: se lee de arriba abajo, como un estado de resultados
+// Cada renglón dice qué hace (+ suma, − resta, = resultado hasta ahí) y cuánto; la barra enseña el tamaño del monto.
+// pasos: [nombre, monto] o [nombre, monto, 'res'] si el renglón de arranque ya es un resultado; monto null = resultado acumulado.
+// Colores con el mismo significado que en los gráficos: s3 = lo que suma, s2 = lo que resta; los resultados van en verde oscuro, o en rojo si son negativos.
 function cascada(el, pasos) {
   let ac = 0;
-  const filas = pasos.map(([n, val, tono]) => { const desde = val == null ? 0 : ac; if (val != null) ac += val; return {n, v: val == null ? ac : val, a: Math.min(desde, ac), b: Math.max(desde, ac), tono}; });
-  const lo = Math.min(0, ...filas.map(f => f.a)), hi = Math.max(0, ...filas.map(f => f.b)), px = x => (x - lo) / (hi - lo) * 100;
-  el.innerHTML = filas.map(f => { const total = f.tono === 'tot' || f.tono === 'ink';
-    const color = f.tono === 'tot' ? (f.v < 0 ? 'var(--crit)' : 'var(--marca)') : f.tono === 'ink' ? 'var(--tinta-2)' : `var(--${f.tono})`;
-    return `<span class="${total ? 'tot' : ''}">${f.n}</span><span class="trk" style="background-position:${px(0)}% 0"><i style="left:${px(f.a)}%;width:${px(f.b) - px(f.a)}%;background:${color}"></i></span><span class="val num ${total ? 'tot' : ''}">${fmt(f.v, 1)}</span>`; }).join('');
+  const filas = pasos.map(([n, val, tipo], i) => {
+    if (val == null) return {n, op: '=', v: ac, res: true};
+    ac += val; return {n, op: i === 0 ? '' : val < 0 ? '−' : '+', v: val, res: tipo === 'res'};
+  });
+  const tope = Math.max(...filas.map(f => Math.abs(f.v))) || 1, signo = x => fmt(x, 1).replace('-', '−');
+  el.innerHTML = '<p class="guia">Se lee de arriba abajo: <b>+</b> suma, <b>−</b> resta, <b>=</b> resultado.</p>' + filas.map(f => {
+    const color = f.res ? (f.v < 0 ? 'var(--crit)' : 'var(--marca)') : f.v < 0 ? 'var(--s2)' : 'var(--s3)', k = f.res ? (f.op ? ' res' : ' res ini') : '';
+    return `<span class="op${k}" aria-hidden="true">${f.op}</span><span class="n${k}">${f.op === '−' ? '<span class="vh">menos </span>' : f.op === '+' ? '<span class="vh">más </span>' : f.op === '=' ? '<span class="vh">igual a </span>' : ''}${f.n}</span>` +
+           `<span class="trk${k}"><i style="width:${Math.abs(f.v) / tope * 100}%;background:${color}"></i></span><span class="val num${k}">${f.res ? signo(f.v) : fmt(Math.abs(f.v), 1)}</span>`; }).join('');
 }

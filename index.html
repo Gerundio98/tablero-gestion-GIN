@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tablero de gestión con trazabilidad</title>
-<meta name="description" content="Prototipo de tablero de gestión para una banca corporativa y empresarial, con datos ficticios: operativo por gerencia, detalle por cliente, plan de ataque 360 y trazabilidad de KPIs.">
+<meta name="description" content="Prototipo de tablero de gestión para una banca corporativa y empresarial, con datos ficticios: operativo por gerencia, detalle por cliente, plan de acción 360, trazabilidad de KPIs y puesta en marcha.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#004f38">
@@ -34,8 +34,9 @@
     <nav class="tabs" role="tablist" aria-label="Vistas">
       <button role="tab" data-tab="operativo" aria-selected="true" aria-label="Operativo por gerencia"><span class="largo">Operativo por gerencia</span><span class="corto">Operativo</span></button>
       <button role="tab" data-tab="cliente" aria-selected="false" aria-label="Detalle por cliente"><span class="largo">Detalle por cliente</span><span class="corto">Cliente</span></button>
-      <button role="tab" data-tab="ataque" aria-selected="false" aria-label="Plan de ataque 360"><span class="largo">Plan de ataque 360</span><span class="corto">Ataque 360</span></button>
+      <button role="tab" data-tab="accion" aria-selected="false" aria-label="Plan de acción 360"><span class="largo">Plan de acción 360</span><span class="corto">Acción 360</span></button>
       <button role="tab" data-tab="rastro" aria-selected="false" aria-label="Trazabilidad de KPIs"><span class="largo">Trazabilidad de KPIs</span><span class="corto">Trazabilidad</span></button>
+      <button role="tab" data-tab="marcha" aria-selected="false" aria-label="Puesta en marcha"><span class="largo">Puesta en marcha</span><span class="corto">En marcha</span></button>
     </nav>
   </div>
 </header>
@@ -56,25 +57,25 @@
     <div class="bloque"><h2>Cartera, gastos e ingresos</h2><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-base"></div></div>
     <div class="bloque"><h2>Cost-to-income: real, inercia y meta</h2><p class="sub">Gastos operativos ÷ ingresos, con los 6 meses del mandato</p><div class="chart" id="ch-cti"></div></div>
   </div>
-  <div class="bloque"><h2>Cumplimiento por gerencia, enero a noviembre 2026</h2><p class="sub">Cada resultado se atribuye a la gerencia que tenía el cliente en cada mes. La marca vertical es el 100 % del presupuesto. Toque una fila para abrir su hoja.</p><div class="scroll"><table id="op-tabla"></table></div></div>
+  <div class="bloque"><h2>Cumplimiento por gerencia, enero a noviembre 2026</h2><p class="sub">Cartera al cierre de noviembre, en RD$ millones. Cada resultado se atribuye a la gerencia que tenía el cliente en cada mes. La marca vertical es el 100 % del presupuesto. Toque una fila para abrir su hoja.</p><div class="scroll"><table id="op-tabla"></table></div></div>
   <div class="dos">
     <div class="bloque"><h2>Cumplimiento mes a mes, 2026</h2><p class="sub">Ingresos reales contra presupuesto, RD$ millones</p><div class="scroll"><table id="op-mes" class="cortas"></table></div></div>
     <div class="pila">
-      <div class="bloque"><h2>Su cartera de clientes</h2><p class="sub">Concentración, rentabilidad y planes de ataque en curso</p><div class="cifras" id="op-cartera"></div><p style="margin-top:10px"><button class="enlace" data-tab="ataque">Ver los planes de ataque</button></p></div>
-      <div class="bloque"><h2>Camino a la meta de 5 puntos</h2><p class="sub">Cambio requerido en el nivel de ingresos y gastos en 6 meses</p><div class="scroll"><table id="op-meta" class="cortas"></table></div></div>
+      <div class="bloque"><h2>Su cartera de clientes</h2><p class="sub">Concentración, rentabilidad y planes de acción en curso</p><div class="cifras" id="op-cartera"></div><p style="margin-top:10px"><button class="enlace" data-tab="accion">Ver los planes de acción</button></p></div>
+      <div class="bloque"><h2>Camino a la meta de 5 puntos</h2><p class="sub">Cuánto tienen que cambiar los ingresos y los gastos en los 6 meses del mandato, frente a hoy</p><div class="scroll"><table id="op-meta" class="cortas"></table></div></div>
     </div>
   </div>
 </section>
 
 <section class="vista" id="v-cliente" role="tabpanel">
   <div class="intro">
-    <p class="lema">Adaptación del detalle por intermediario: todo lo que la banca sabe de un cliente en una sola hoja, con semáforos, hallazgos, prioridades con su monto y, si no es rentable, su plan de ataque.</p>
+    <p class="lema">Adaptación del detalle por intermediario: todo lo que la banca sabe de un cliente en una sola hoja, con semáforos, hallazgos, prioridades con su monto y, si no es rentable, su plan de acción.</p>
     <div class="fila">
       <label for="sel-cli">Cliente</label>
       <select id="sel-cli"></select>
     </div>
   </div>
-  <nav class="secnav" aria-label="Secciones del detalle"><button data-sec="cl-s1">1 Portada</button><button data-sec="cl-s2">2 Resumen ejecutivo</button><button data-sec="cl-s3">3 Rentabilidad</button><button data-sec="cl-s4">4 Plan de ataque 360</button></nav>
+  <nav class="secnav" aria-label="Secciones del detalle"><button data-sec="cl-s1">1 Portada</button><button data-sec="cl-s2">2 Resumen ejecutivo</button><button data-sec="cl-s3">3 Rentabilidad</button><button data-sec="cl-s4">4 Plan de acción 360</button></nav>
   <section class="seccion" id="cl-s1"><h2 class="sect"><span>1</span>Portada</h2>
     <div class="portada"><div class="cli-id" id="cl-id"></div><div class="ficha" id="cl-ficha"></div></div>
     <div class="sem" id="cl-sem"></div>
@@ -82,30 +83,31 @@
   <section class="seccion" id="cl-s2"><h2 class="sect"><span>2</span>Resumen ejecutivo</h2>
     <div class="dos">
       <div><h3>Hallazgos</h3><p class="sub">Lo que más pesa primero</p><ul class="hall" id="cl-hall"></ul></div>
-      <div><h3>Prioridades sugeridas</h3><p class="sub">Cada una con su monto al año</p><ol class="hall" id="cl-prio"></ol></div>
+      <div><h3>Prioridades sugeridas</h3><p class="sub">Cada una con su monto, en RD$ millones al año</p><ol class="hall" id="cl-prio"></ol></div>
     </div>
     <div><h3>Cómo se compara</h3><p class="sub">Frente a su gerencia y a la banca</p><div class="scroll"><table id="cl-comp"></table></div></div>
   </section>
   <section class="seccion" id="cl-s3"><h2 class="sect"><span>3</span>Rentabilidad</h2>
     <div class="dos">
-      <div><h3>De los intereses a la rentabilidad neta</h3><p class="sub">RD$ millones, últimos 12 meses</p><div class="wf" id="cl-wf"></div><p style="margin-top:12px"><button class="rastro" data-kpi="rent"><svg class="i" aria-hidden="true"><use href="#i-rastro"/></svg>Ver rastro de la rentabilidad</button></p></div>
+      <div><h3>De los intereses a la rentabilidad neta</h3><p class="sub">RD$ millones, últimos 12 meses. A lo que el cliente paga se le resta lo que cuesta fondearlo, cubrir su riesgo y atenderlo.</p><div class="wf" id="cl-wf"></div><p style="margin-top:12px"><button class="rastro" data-kpi="rent"><svg class="i" aria-hidden="true"><use href="#i-rastro"/></svg>Ver rastro de la rentabilidad</button></p></div>
       <div><h3>Cartera e ingreso del cliente</h3><p class="sub">Índice, noviembre 2024 = 100</p><div class="chart" id="ch-cli"></div></div>
     </div>
   </section>
-  <section class="seccion" id="cl-s4"><h2 class="sect"><span>4</span>Plan de ataque 360</h2><div id="cl-plan" class="pila" style="gap:22px"></div></section>
+  <section class="seccion" id="cl-s4"><h2 class="sect"><span>4</span>Plan de acción 360</h2><div id="cl-plan" class="pila" style="gap:22px"></div></section>
 </section>
 
-<section class="vista" id="v-ataque" role="tabpanel">
+<section class="vista" id="v-accion" role="tabpanel">
   <div class="intro">
-    <p class="lema">Adaptación del plan de ataque 360: cada cliente no rentable entra en un tipo según su causa, recibe una ruta de estrategias con su monto, y en cada corte se mide cuánto de lo esperado se logró. El seguimiento que se muestra es una simulación.</p>
+    <p class="lema">Plan de acción 360: cada cliente no rentable entra en un clúster según su causa, recibe una ruta de estrategias con su monto, y en cada corte se mide cuánto de lo esperado se logró. Hoy es una plantilla de reporte con un seguimiento simulado; el módulo para crear y gestionar estrategias y protocolos se integra después.</p>
   </div>
-  <div class="tira" id="at-tiles"></div>
-  <div class="bloque"><h2>Qué combinación de estrategias funciona en cada tipo de cliente</h2><p class="sub">Efectividad = aporte logrado al corte ÷ aporte esperado. Seguimiento simulado de los tres primeros cortes del mandato.</p><div class="scroll"><table id="at-matriz" class="grupos"></table></div></div>
+  <div class="tira" id="ac-tiles"></div>
+  <div class="bloque"><h2>Los cuatro clústeres</h2><p class="sub">El cliente entra en el primero cuya condición cumple, en este orden. El clúster decide con qué estrategia empieza su ruta.</p><div class="scroll"><table id="ac-clusters" class="apila"></table></div></div>
+  <div class="bloque"><h2>Qué combinación de estrategias funciona en cada clúster</h2><p class="sub">Montos en RD$ millones. El aporte esperado es lo que las estrategias deben mejorar el resultado de esos clientes en un año; lo logrado es la parte ya asegurada al tercer corte mensual. Seguimiento simulado.</p><div class="scroll"><table id="ac-matriz" class="grupos"></table></div></div>
   <div class="dos">
-    <div class="bloque"><h2>Efectividad por estrategia</h2><p class="sub">Aporte logrado sobre el esperado, corte a corte</p><div class="scroll"><table id="at-palancas"></table></div></div>
-    <div class="bloque"><h2>Aporte al mandato de 5 puntos</h2><p class="sub">Lo que los planes mueven el cost-to-income de la banca</p><div id="at-mandato"></div><p class="sub" id="at-nota" style="margin-top:12px"></p></div>
+    <div class="bloque"><h2>Efectividad por estrategia</h2><p class="sub">Aporte logrado sobre el esperado, corte a corte. Cada corte es un cierre mensual.</p><div class="scroll"><table id="ac-palancas" class="junta"></table></div></div>
+    <div class="bloque"><h2>Aporte al mandato de 5 puntos</h2><p class="sub">Lo que los planes mueven el cost-to-income de la banca</p><div id="ac-mandato"></div><p class="sub" id="ac-nota" style="margin-top:12px"></p></div>
   </div>
-  <div class="bloque"><h2>Planes por cliente</h2><p class="sub">Toque una fila para abrir el detalle del cliente con su ruta y su protocolo</p><div class="scroll"><table id="at-clientes"></table></div></div>
+  <div class="bloque"><h2>Planes por cliente</h2><p class="sub" id="ac-leyenda"></p><div class="scroll"><table id="ac-clientes"></table></div></div>
 </section>
 
 <section class="vista" id="v-rastro" role="tabpanel">
@@ -123,6 +125,40 @@
   </div>
 </section>
 
+<section class="vista" id="v-marcha" role="tabpanel">
+  <div class="intro">
+    <p class="lema">Hoy este tablero es una plantilla de reporte con datos ficticios: muestra, pero no permite crear ni cambiar nada. Aquí está con qué se construyó, con qué se llevaría a producción y en cuánto tiempo. Los plazos son un estimado: dependen del acceso a las fuentes y de los controles de Tecnología.</p>
+  </div>
+  <div class="bloque"><h2>Con qué tecnología</h2><p class="sub">Del prototipo a producción, capa por capa</p>
+    <div class="scroll"><table class="prosa apila">
+      <thead><tr><th>Capa</th><th>Hoy, en el prototipo</th><th>En producción</th></tr></thead>
+      <tbody>
+        <tr><td><b>Datos</b></td><td data-t="Hoy">Ficticios. Se generan en el navegador con una semilla fija.</td><td data-t="En producción"><b>SQL</b>: vistas sobre el almacén de datos del banco, conciliadas con contabilidad en cada corte.</td></tr>
+        <tr><td><b>Indicadores y cuadres</b></td><td data-t="Hoy">JavaScript, en el navegador.</td><td data-t="En producción"><b>Python y SQL</b>: cálculo de los indicadores, cuadres, pruebas automáticas y cortes versionados.</td></tr>
+        <tr><td><b>Pantalla</b></td><td data-t="Hoy">HTML, CSS y JavaScript, sin dependencias ni servidor.</td><td data-t="En producción">Esta misma pantalla web en <b>JavaScript</b>, conectada a un servicio en <b>Python</b>; o la herramienta de visualización que el banco ya use, por ejemplo Tableau.</td></tr>
+        <tr><td><b>Carga</b></td><td data-t="Hoy">No aplica: los datos no cambian.</td><td data-t="En producción">Automática en cada cierre mensual, con su huella y su versión.</td></tr>
+        <tr><td><b>Acceso</b></td><td data-t="Hoy">Público, porque no hay datos reales.</td><td data-t="En producción">Dentro de la red del banco, con acceso por perfil.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="dos">
+    <div class="bloque"><h2>En cuánto tiempo</h2><p class="sub">Dentro de los 6 meses del mandato</p>
+      <ol class="cortes">
+        <li><b>Día 30: línea base</b><span class="cuando">Semanas 1 a 4</span>Definiciones acordadas, inventario de fuentes y primera versión del tablero con extracciones.</li>
+        <li class="vig"><b>Día 90: en producción</b><span class="cuando">Semanas 5 a 12</span>Carga automática en cada cierre, indicadores con sus cuadres y rentabilidad por segmento.</li>
+        <li><b>Día 180: completo</b><span class="cuando">Semanas 13 a 24</span>Rentabilidad por cliente, linaje documentado y módulo de estrategias y protocolos.</li>
+      </ol>
+    </div>
+    <div class="bloque"><h2>Qué es hoy y qué viene después</h2><p class="sub">De plantilla de reporte a herramienta de gestión</p>
+      <dl class="det">
+        <dt>Hoy</dt><dd>Plantilla de reporte: muestra los indicadores, los clústeres, las rutas y su seguimiento.</dd>
+        <dt>Después</dt><dd>Módulo de creación y gestión de estrategias y protocolos: crear una estrategia, asignarla a un cliente o a un clúster, fijar su aporte esperado y su responsable, registrar el avance en cada corte y activar el protocolo si no mejora.</dd>
+        <dt>Lo que no cambia</dt><dd>La base única, las definiciones del diccionario y el rastro de cada cifra.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
 </main>
 <div id="tip" role="status"></div>
 
@@ -130,13 +166,13 @@
 
 <script src="js/utilidades.js"></script>
 <script src="js/datos.js"></script>
-<script src="js/plan-ataque.js"></script>
+<script src="js/plan-accion.js"></script>
 <script src="js/indicadores.js"></script>
 <script src="js/estado.js"></script>
 <script src="js/componentes.js"></script>
 <script src="js/vistas/operativo.js"></script>
 <script src="js/vistas/cliente.js"></script>
-<script src="js/vistas/ataque.js"></script>
+<script src="js/vistas/accion.js"></script>
 <script src="js/vistas/rastro.js"></script>
 <script src="js/app.js"></script>
 </body>

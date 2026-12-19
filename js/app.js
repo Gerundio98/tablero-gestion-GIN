@@ -17,13 +17,14 @@ document.addEventListener('click', e => {
   else { estado.ger = t.dataset.ger; $('#sel-ger').value = estado.ger; pintar(); scrollTo({top: 0}); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr.click')) e.target.click(); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VISTAS.includes(h) && h !== estado.tab) { estado.tab = h; pintar(); } });
+const vistaDe = () => { const h = location.hash.slice(1); return h === 'ataque' ? 'accion' : h; }; // el nombre anterior de la vista sigue abriendo el plan de acción
+addEventListener('hashchange', () => { const h = vistaDe(); if (VISTAS.includes(h) && h !== estado.tab) { estado.tab = h; pintar(); } });
 // Los gráficos y los hilos del linaje se dibujan al ancho real: se rehacen si cambia el ancho o cuando termina de cargar la tipografía
 let anchoPrevio = innerWidth, espera;
 addEventListener('resize', () => { if (innerWidth === anchoPrevio) return; anchoPrevio = innerWidth; clearTimeout(espera); espera = setTimeout(() => { quieto = true; pintar(); quieto = false; }, 150); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => trazarHilos());
 function arrancar() {
-  const h = location.hash.slice(1); if (VISTAS.includes(h)) estado.tab = h;
+  const h = vistaDe(); if (VISTAS.includes(h)) estado.tab = h;
   $('#sel-ger').value = estado.ger; $('#sel-cli').value = estado.cli; pintar();
 }
 arrancar();

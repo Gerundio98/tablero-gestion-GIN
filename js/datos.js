@@ -4,7 +4,8 @@
 
 // ---------- Datos ficticios, calibrados con los hechos del caso
 // En 24 meses: cartera +18 % anual (x1.39), ingresos +9 %, gastos operativos +22 %; el costo de riesgo empieza a subir.
-const T = 24, C0 = 100000, I0 = 458.3, R0 = 0.535, FTP = 0.088;
+// Montos en RD$ millones. R0 es el cost-to-income de partida, hace 24 meses: un supuesto, porque el caso no da el nivel.
+const T = 24, C0 = 100000, I0 = 458.3, R0 = 0.541, FTP = 0.088;
 const ruido = (t, f) => (t === 0 || t === T) ? 1 : 1 + 0.006 * Math.sin(t * f);
 const banca = {nombre: 'Toda la banca', cartera: [], ingresos: [], gastos: [], prov: []};
 for (let t = 0; t <= T; t++) {

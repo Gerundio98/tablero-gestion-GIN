@@ -12,14 +12,16 @@ function pintarRastro() {
   trazarHilos(!quieto);
   $('#ra-tabla').innerHTML = '<thead><tr><th>Indicador</th><th>Tipo</th><th>Cuadre</th></tr></thead><tbody>' + KPIS.map(x =>
     `<tr class="click ${x.id === k.id ? 'sel' : ''}" data-kpi="${x.id}" tabindex="0"><td>${x.n}</td><td><span class="tag ${x.tipo === 'Regulatorio' ? 'reg' : ''}">${x.tipo}</span></td><td>${x.cuadra ? semaforo('bien', 'Cuadra') : semaforo('aten', 'Diferencia')}</td></tr>`).join('') + '</tbody>';
-  const num = ([n, v, d, uni]) => `<div><span>${n}</span><b class="num">${fmt(v, d)}${uni}</b></div>`;
+  // Los montos del cuadre van en RD$ millones; los indicadores en porcentaje llevan su propia unidad
+  const conUni = (v, d, uni) => uni ? fmt(v, d) + uni : 'RD$ ' + fmt(v, d) + ' MM';
+  const num = ([n, v, d, uni]) => `<div><span>${n}</span><b class="num">${conUni(v, d, uni)}</b></div>`;
   const historial = k.ver.map(x => { const [v, cuando, que] = x.split(' · '); return `<b>${v}</b>, ${cuando}: ${que}`; }).join('<br>');
   $('#ra-ficha').innerHTML = `<h2>${k.n}</h2><p class="sub">Indicador ${k.tipo === 'Regulatorio' ? 'regulatorio' : 'de gestión'}, con actualización ${k.frec.toLowerCase()}</p>
     <dl class="det"><dt>Definición</dt><dd>${k.def}</dd><dt>Fórmula</dt><dd>${k.formula}</dd><dt>Dueño</dt><dd>${k.dueno}</dd>
     <dt>Fuentes</dt><dd>${k.fuentes.map(f => FUENTES[f]).join(', ')}</dd><dt>Atribución</dt><dd>A la gerencia que tenía el cliente en cada mes, no a la de hoy.</dd>
     ${k.norma ? `<dt>Referencia</dt><dd>${k.norma} Ilustrativa: se valida con Riesgos y Cumplimiento.</dd>` : ''}
     <dt>Lo usan</dt><dd>${k.salidas.map(s => SALIDAS[s]).join(', ')}</dd><dt>Historial</dt><dd>${historial}</dd></dl>
-    <div class="cuadre">${num(k.a)}${num(k.b)}<div><span>Diferencia</span><b class="num">${fmt(k.dif, k.a[2])}</b></div>${k.cuadra ? semaforo('bien', 'Cuadra') : semaforo('aten', 'En revisión con ' + k.dueno)}</div>`;
+    <div class="cuadre">${num(k.a)}${num(k.b)}<div><span>Diferencia</span><b class="num">${conUni(k.dif, k.a[2], k.a[3])}</b></div>${k.cuadra ? semaforo('bien', 'Cuadra') : semaforo('aten', 'En revisión con ' + k.dueno)}</div>`;
   $('#ra-cortes').innerHTML = [
     ['vig', 'Versión 3', '9 dic 2026, 08:12', 'c41e9a7f', 'Ajuste contable de gastos asignados: +RD$ 1.8 MM. Cambia el cost-to-income de dos gerencias; ingresos y cartera, sin cambio.'],
     ['', 'Versión 2', '4 dic 2026, 08:10', '7b02d3e5', 'Dos clientes pasan de gerencia desde julio. El total de la banca no cambia; el cumplimiento de dos gerencias, sí.'],

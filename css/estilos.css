@@ -44,7 +44,8 @@ svg.i{flex:none}
 .sello svg{width:34px;height:17px}
 .sello b{display:block;font-weight:650}
 .sello small{display:block;font-size:.875rem;color:rgba(255,255,255,.84)}
-.tabs{display:flex;gap:2px;align-items:flex-end}
+.tabs{display:flex;gap:2px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{background:none;border:0;border-radius:5px 5px 0 0;padding:10px 18px 11px;font-weight:600;font-stretch:94%;
   color:rgba(255,255,255,.88);cursor:pointer;white-space:nowrap}
 .tabs button:hover{background:rgba(255,255,255,.13);color:#fff}
@@ -70,6 +71,7 @@ select{appearance:none;background:var(--papel) url("data:image/svg+xml,%3Csvg xm
 h3{font-size:1.125rem;font-weight:700}
 .sub{color:var(--tinta-2);font-size:.9375rem;margin:2px 0 12px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px;align-items:start}
+.dos.tres-dos{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .pila{display:grid;gap:36px}
 .enlace,.rastro{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;color:var(--verde);font-weight:650;
   font-size:.9375rem;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -98,6 +100,12 @@ table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9375rem;fo
 th,td{padding:7px 12px;text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:.8125rem;font-weight:650;color:var(--tinta-2);background:var(--papel);border-bottom:1.5px solid var(--tinta);vertical-align:bottom}
+/* La unidad de cada columna va debajo de su nombre */
+thead th small{display:block;font-size:.75rem;font-weight:400;line-height:1.25}
+/* Encabezado en dos renglones: un nombre común arriba y sus columnas debajo */
+thead th.grupo{text-align:center;border-bottom:1px solid var(--regla);padding-bottom:4px}
+thead tr.sub th{padding-top:4px}
+thead tr.sub th:first-child{text-align:right}
 tbody td{background:var(--papel)}
 tbody td:first-child{white-space:normal;min-width:8.5rem}
 table.cortas tbody td:first-child{white-space:nowrap;min-width:0}
@@ -110,6 +118,13 @@ tbody tr.sel td{font-weight:650}
 tfoot td{border-top:1.5px solid var(--tinta);font-weight:700}
 tfoot td.nota{font-weight:400;text-align:left;color:var(--tinta-2);white-space:normal;font-stretch:100%}
 .izq{text-align:left}
+td.texto{text-align:left;white-space:normal;min-width:15rem}
+td.ruta{text-align:left;white-space:normal;min-width:11rem}
+table.junta th,table.junta td{padding-inline:8px}
+/* Tabla de texto: celdas a la izquierda y con salto de línea */
+table.prosa th,table.prosa td{text-align:left;white-space:normal;vertical-align:top;font-stretch:100%}
+table.prosa td{min-width:11rem}
+table.prosa td:first-child{min-width:8.5rem}
 td b{font-weight:700}
 .barra{display:inline-block;vertical-align:middle;position:relative;width:64px;height:6px;background:var(--regla);border-radius:3px;margin-right:8px}
 .barra i{display:block;height:100%;background:var(--marca);border-radius:3px}
@@ -145,11 +160,21 @@ details.datos summary::-webkit-details-marker{display:none}
 details.datos[open] summary{margin-bottom:8px}
 #tip{position:fixed;pointer-events:none;background:var(--tinta);color:var(--papel);padding:7px 11px;border-radius:4px;font-size:.8125rem;z-index:9;display:none;max-width:260px}
 #tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
-.wf{display:grid;grid-template-columns:minmax(108px,170px) minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:.9375rem}
-.wf .trk{position:relative;height:16px;background:linear-gradient(var(--tinta-2),var(--tinta-2)) no-repeat;background-size:1px 100%}
-.wf .trk i{position:absolute;top:1px;bottom:1px;border-radius:3px;min-width:2px}
-.wf .val{text-align:right;font-stretch:90%}
-.wf .tot{font-weight:700}
+/* Estado de suma y resta: signo, concepto, barra con el tamaño del monto y monto. Una regla sobre cada resultado. */
+.wf{display:grid;grid-template-columns:1.5em fit-content(13.5rem) minmax(2.5rem,1fr) max-content;align-items:center;font-size:.9375rem}
+.wf .guia{grid-column:1/-1;margin-bottom:6px;font-size:.875rem;color:var(--tinta-2)}
+.wf .guia b{color:var(--tinta);font-weight:750}
+.wf > span{padding-block:5px;align-self:stretch;display:flex;align-items:center}
+.wf .op{font-size:1.125rem;font-weight:750;line-height:1}
+.wf .n{padding-right:14px}
+.wf .trk i{display:block;height:14px;min-width:2px;border-radius:0 3px 3px 0}
+.wf .val{justify-content:flex-end;padding-left:12px;font-stretch:90%}
+.wf .res{border-top:1.5px solid var(--tinta);font-weight:700;margin-bottom:8px}
+.wf .ini{border-top:0;margin-bottom:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.veredicto{margin-top:12px}
+.veredicto .estado{white-space:normal;align-items:flex-start}
+.veredicto .estado svg{margin-top:3px}
 .medidor{margin:4px 0 14px}
 .medidor .pista{position:relative;height:14px;background:var(--barra)}
 .medidor .pista i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
@@ -230,14 +255,15 @@ ol.cortes code{font-family:var(--mono);font-size:.8125rem;color:var(--tinta-2)}
   .sem{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .dos{grid-template-columns:minmax(0,1fr)}
+  .dos,.dos.tres-dos{grid-template-columns:minmax(0,1fr)}
   .hall.cols{columns:1}
 }
 @media (max-width:760px){
   .tabs .largo{display:none}
   .tabs .corto{display:inline}
-  .tabs button{flex:1 1 0;padding-inline:4px;font-size:.9375rem;font-stretch:86%}
+  .tabs button{flex:1 0 auto;padding-inline:6px;font-size:.875rem;font-stretch:82%}
   .scroll th:first-child,.scroll td:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--regla)}
+  .scroll thead tr.sub th:first-child{position:static;box-shadow:none}
   tbody td:first-child{min-width:7.5rem}
 }
 @media (max-width:640px){
@@ -257,4 +283,11 @@ ol.cortes code{font-family:var(--mono);font-size:.8125rem;color:var(--tinta-2)}
   dl.proto dd{border-top:0;padding-top:0}
   dl.proto dt{padding-bottom:2px}
   dl.proto dt:first-of-type + dd{padding-top:0}
+  /* Tablas de texto: en el teléfono cada fila se lee como una ficha, sin desplazamiento lateral */
+  table.apila,table.apila tbody,table.apila tr,table.apila td{display:block}
+  table.apila thead{display:none}
+  table.apila tbody tr{padding:10px 12px}
+  table.apila tbody tr:nth-child(even){background:var(--barra)}
+  .scroll table.apila tbody td{padding:2px 0;text-align:left;white-space:normal;min-width:0;background:none;position:static;box-shadow:none}
+  table.apila td[data-t]::before{content:attr(data-t) ": ";font-weight:650;color:var(--tinta-2)}
 }
