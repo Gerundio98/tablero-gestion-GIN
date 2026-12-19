@@ -15,12 +15,13 @@ const CLUSTERS = {
   4: {n: 'Atención sin margen', regla: 'El riesgo, el precio y el uso de la línea están en orden: lo que no cabe es el costo de atenderlo.', por: 'su riesgo, su precio y el uso de su línea están en orden, pero atenderlo cuesta más de lo que deja',
       ya: 'Cambio de modelo de atención: de gerente dedicado a atención compartida y canales digitales.', meta: 'Costo de servir al promedio de su segmento.', resp: 'Gerente de negocios, con Operaciones.', si: 'Paquete mínimo de productos o tarifa de servicio.'},
 };
+// como: de dónde sale el aporte esperado de la estrategia con las cifras del cliente. Es la misma regla que calcula «disponible» más abajo.
 const PALANCAS = {
-  riesgo: {n: 'Mejorar garantías o reestructurar', corto: 'Riesgo', base: .35, mueve: 'riesgo'},
-  precio: {n: 'Ajustar el precio en la renovación', corto: 'Precio', base: .45, mueve: 'ingreso'},
-  comis:  {n: 'Cobrar comisiones y venta cruzada', corto: 'Comisiones', base: .70, mueve: 'ingreso'},
-  servir: {n: 'Cambiar el modelo de atención', corto: 'Atención', base: .80, mueve: 'gasto'},
-  uso:    {n: 'Reactivar el uso de la línea', corto: 'Reactivación', base: .50, mueve: 'ingreso'},
+  riesgo: {n: 'Mejorar garantías o reestructurar', corto: 'Riesgo', base: .35, mueve: 'riesgo', como: c => `bajar ${c.clasif === 'B' ? 15 : 30} % su costo de riesgo`},
+  precio: {n: 'Ajustar el precio en la renovación', corto: 'Precio', base: .45, mueve: 'ingreso', como: () => 'llevar su precio al promedio de la banca, con un tope de 40 puntos básicos'},
+  comis:  {n: 'Cobrar comisiones y venta cruzada', corto: 'Comisiones', base: .70, mueve: 'ingreso', como: () => 'llevar sus comisiones al promedio de su gerencia'},
+  servir: {n: 'Cambiar el modelo de atención', corto: 'Atención', base: .80, mueve: 'gasto', como: () => 'bajar 10 % su costo de servir'},
+  uso:    {n: 'Reactivar el uso de la línea', corto: 'Reactivación', base: .50, mueve: 'ingreso', como: () => 'recuperar la mitad del ingreso que perdió al usar menos su línea'},
 };
 const ORDEN = {1: ['riesgo', 'precio', 'comis', 'servir'], 2: ['precio', 'comis', 'servir', 'riesgo'], 3: ['uso', 'comis', 'servir', 'precio'], 4: ['servir', 'comis', 'precio']};
 const RESPONDE = {1: {precio: .5, riesgo: .8}, 2: {precio: 1.2}, 3: {uso: 1.1, precio: .7}, 4: {servir: 1.1}}; // qué tan bien responde cada estrategia en cada clúster
@@ -30,7 +31,8 @@ const NR = CLIENTES.filter(c => c.rent < 0);
 NR.forEach(c => {
   const TG = TGER[c.ger.id], tasa = c.ingreso / c.cartera, caida = c.usoAntes - c.uso;
   c.cluster = c.riesgoRD >= c.ingreso ? 1 : tasa < TB.ingreso * PISO_PRECIO ? 2 : caida >= CAIDA_USO ? 3 : 4;
-  // Aporte esperado de cada estrategia: lo que debe mejorar el resultado del cliente en un año, en RD$ millones
+  // Aporte esperado de cada estrategia: la oportunidad de mejora que se ve en el caso del cliente y su impacto estimado en un año, en RD$ millones.
+  // Es un tope: lo máximo que se estima recuperar si la estrategia se cumple completa. Los porcentajes son supuestos ilustrativos.
   const disponible = {
     riesgo: 'BCD'.includes(c.clasif) ? c.riesgoRD * (c.clasif === 'B' ? .15 : .30) : 0,
     precio: tasa < TB.ingreso ? Math.min(.0040, TB.ingreso - tasa) * c.cartera : 0,

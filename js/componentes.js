@@ -72,7 +72,7 @@ function cascada(el, pasos) {
     hay(mov.some(f => f.v < 0), 'resta', 'Se resta') + hay(filas.some(f => f.queda && f.queda[1] > 0), 'queda', 'Queda de lo anterior') + hay(filas.some(f => !f.res && f.v > 0), 'suma', 'Se suma') +
     hay(filas.some(f => f.queda && f.queda[0] < 0), 'queda neg', 'Pérdida que sigue') + hay(filas.some(f => f.res && f.v >= 0), 'total', 'Resultado') + hay(filas.some(f => f.res && f.v < 0), 'perdida', 'Pérdida') + '</p>';
   el.innerHTML = guia + filas.map((f, i) => {
-    const color = f.res ? (f.v < 0 ? 'var(--crit)' : 'var(--marca)') : f.v < 0 ? 'var(--s2)' : 'var(--s3)', k = f.res ? (f.op ? ' res' : ' res ini') : '';
+    const color = f.res ? (f.v < 0 ? 'var(--crit)' : 'var(--profundo)') : f.v < 0 ? 'var(--s2)' : 'var(--s3)', k = f.res ? (f.op ? ' res' : ' res ini') : '';
     const radio = f.a < 0 && f.b > 0 ? '3px' : f.b > 0 ? '0 3px 3px 0' : '3px 0 0 3px'; // se redondea el extremo que se aleja del cero
     const dice = f.res || i === 0 ? `${f.n}: ${signo(f.v)}` : f.v < 0 ? `Se resta ${fmt(-f.v, 1)}` : `Se suma ${fmt(f.v, 1)}`;
     const queda = f.queda ? `<i class="queda${f.queda[0] < 0 ? ' neg' : ''}" style="left:${px(f.queda[0])}%;width:${px(f.queda[1]) - px(f.queda[0])}%" title="${f.queda[0] < 0 ? 'Pérdida que sigue: ' + signo(f.queda[0]) : 'Queda de lo anterior: ' + signo(f.queda[1])}"></i>` : '';

@@ -6,7 +6,7 @@ function pintarAccion() {
   const perdida = suma(NR.map(c => -c.rent)), esp = suma(NR.map(c => c.esperado)), log = suma(NR.map(c => c.logrado)), salieron = NR.filter(c => c.rent + c.logrado >= 0).length;
   $('#ac-tiles').innerHTML = [
     ['Clientes no rentables', `${NR.length} de ${CLIENTES.length}`, `restan ${mm(perdida)} al año`, 'rent'],
-    ['Aporte esperado de las rutas', mm(esp), `al año; cubre ${pct(esp / perdida, 0)} de la pérdida`, 'efect'],
+    ['Aporte esperado de las rutas', mm(esp), `al año, como máximo; cubre ${pct(esp / perdida, 0)} de la pérdida`, 'efect'],
     ['Logrado al tercer corte', mm(log), `${salieron} clientes ya salieron de pérdida`, 'efect'],
     ['Efectividad global', pct(log / esp, 0), 'aporte logrado ÷ aporte esperado', 'efect'],
   ].map(cifraGrande).join('');
@@ -34,7 +34,7 @@ function pintarAccion() {
   $('#ac-mandato').innerHTML = `<div class="medidor" role="img" aria-label="Los planes llevan ${fmt(pl, 1)} puntos logrados y llegarían a ${fmt(pe, 1)} si las rutas se cumplen, de una meta de 5.0 puntos">
     <div class="pista"><i class="esp" style="width:${ancho(pe)}%"></i><i class="log" style="width:${ancho(pl)}%"></i></div><div class="escala"><span>0</span><span>5.0 puntos</span></div></div>
     <div class="cifras">${cifras([['<i class="clave log"></i>Logrado al corte 3', fmt(pl, 1) + ' puntos'], ['<i class="clave esp"></i>Si las rutas se cumplen', fmt(pe, 1) + ' puntos'], ['<i class="clave meta"></i>Meta del Consejo', '5.0 puntos']])}</div>`;
-  $('#ac-nota').textContent = `Son puntos porcentuales de cost-to-income. Los planes de acción cubren ${pct(pe / 5, 0)} del mandato. El resto viene de las palancas de toda la banca: precio en las renovaciones, comisiones y control del gasto. Las estrategias de riesgo no mueven el cost-to-income, pero sí la rentabilidad.`;
+  $('#ac-nota').textContent = `Son puntos porcentuales de cost-to-income. Los planes de acción cubren ${pct(pe / 5, 0)} del mandato. El resto viene de las palancas de toda la banca, es decir, de acciones que no dependen de un solo cliente: precio en las renovaciones, comisiones y control del gasto. Las estrategias de riesgo no mueven el cost-to-income, pero sí la rentabilidad.`;
   $('#ac-leyenda').textContent = 'Estado del plan al corte 3. ' + LEYENDA_ESTADO + ' Toque una fila para abrir el detalle del cliente con su ruta y su protocolo.';
   $('#ac-clientes').innerHTML = '<thead><tr><th rowspan="2">Cliente</th><th rowspan="2" class="izq">Clúster</th><th rowspan="2" class="izq">Ruta</th><th colspan="3" class="grupo">RD$ millones</th><th rowspan="2">Efectividad<small>logrado ÷ esperado</small></th><th rowspan="2">Estado</th></tr><tr class="sub"><th>Pérdida al año</th><th>Esperado al año</th><th>Logrado, corte 3</th></tr></thead><tbody>' +
     [...NR].sort((a, b) => a.rent - b.rent).map(c => `<tr class="click" data-cli="${c.cod}" tabindex="0"><td><b>${c.cod}</b> ${c.sector}</td><td class="izq">${CLUSTERS[c.cluster].n}</td><td class="ruta">${c.combo}</td><td class="num">${fmt(-c.rent, 1)}</td><td class="num">${fmt(c.esperado, 1)}</td><td class="num">${fmt(c.logrado, 1)}</td><td class="num">${pct(c.efect, 0)}</td><td>${estadoPlan(c.efect)}</td></tr>`).join('') + '</tbody>';
